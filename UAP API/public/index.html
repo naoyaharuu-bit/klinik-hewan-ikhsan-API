@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Klinik Hewan</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=20261220-age1">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="login-illustration" aria-hidden="true">
+        <svg class="icon-paw" viewBox="0 0 48 48" focusable="false">
+          <ellipse cx="24" cy="31" rx="11" ry="8" fill="currentColor"/>
+          <ellipse cx="11.5" cy="20" rx="4.3" ry="6" transform="rotate(-24 11.5 20)" fill="currentColor"/>
+          <ellipse cx="21" cy="13.5" rx="4.1" ry="5.8" transform="rotate(-7 21 13.5)" fill="currentColor"/>
+          <ellipse cx="31" cy="14.5" rx="4.1" ry="5.8" transform="rotate(10 31 14.5)" fill="currentColor"/>
+          <ellipse cx="38" cy="21" rx="4.2" ry="5.8" transform="rotate(25 38 21)" fill="currentColor"/>
+          <path d="M37 7.5h2v4h-2zM36 8.5h4v2h-4z" fill="#F4A261"/>
+        </svg>
+      </div>
+      <h1>Selamat datang di Sistem Antrean Klinik Hewan</h1>
+      <p>Masuk sebagai staf untuk melayani pasien berbulu.</p>
+      <label>Username
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <div id="loginError" class="error" role="alert"></div>
+      <button class="primary" type="submit">Masuk</button>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon-paw" viewBox="0 0 48 48" focusable="false">
+            <ellipse cx="24" cy="31" rx="11" ry="8" fill="currentColor"/>
+            <ellipse cx="11.5" cy="20" rx="4.3" ry="6" transform="rotate(-24 11.5 20)" fill="currentColor"/>
+            <ellipse cx="21" cy="13.5" rx="4.1" ry="5.8" transform="rotate(-7 21 13.5)" fill="currentColor"/>
+            <ellipse cx="31" cy="14.5" rx="4.1" ry="5.8" transform="rotate(10 31 14.5)" fill="currentColor"/>
+            <ellipse cx="38" cy="21" rx="4.2" ry="5.8" transform="rotate(25 38 21)" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Klinik Hewan</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Menu utama">
+        <button class="nav-link active" id="queueTab" role="tab" aria-selected="true" aria-controls="queueView" data-view="queue">Antrean Aktif</button>
+        <button class="nav-link" id="registerTab" role="tab" aria-selected="false" aria-controls="registerView" data-view="register">Pendaftaran</button>
+        <button class="nav-link" id="searchTab" role="tab" aria-selected="false" aria-controls="searchView" data-view="search">Cari Pasien</button>
+      </nav>
+      <div class="staff">
+        <span id="staffName"></span>
+        <button id="logoutBtn" class="text-button">Keluar</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <h2 class="view-title">
+          <svg id="viewTitleIcon" class="icon-paw view-title-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <ellipse cx="24" cy="31" rx="11" ry="8" fill="currentColor"/>
+            <ellipse cx="11.5" cy="20" rx="4.3" ry="6" transform="rotate(-24 11.5 20)" fill="currentColor"/>
+            <ellipse cx="21" cy="13.5" rx="4.1" ry="5.8" transform="rotate(-7 21 13.5)" fill="currentColor"/>
+            <ellipse cx="31" cy="14.5" rx="4.1" ry="5.8" transform="rotate(10 31 14.5)" fill="currentColor"/>
+            <ellipse cx="38" cy="21" rx="4.2" ry="5.8" transform="rotate(25 38 21)" fill="currentColor"/>
+          </svg>
+          <span id="viewTitle">Antrean Aktif</span>
+        </h2>
+        <span id="appNotice" class="app-notice" role="status" aria-live="polite" hidden></span>
+        <button id="refreshBtn" class="secondary">Segarkan</button>
+      </header>
+
+      <section id="queueView" class="view" role="tabpanel" aria-labelledby="queueTab">
+        <div id="queueList" class="queue-list"></div>
+      </section>
+
+      <section id="registerView" class="view hidden" role="tabpanel" aria-labelledby="registerTab" hidden>
+        <form id="registerForm" class="form-grid">
+          <div class="register-intro wide">
+            <div class="register-intro-copy">
+              <span class="register-eyebrow">KUNJUNGAN BARU</span>
+              <h3>Daftarkan pasien</h3>
+              <p>Lengkapi data pemilik, hewan, dan keluhan untuk memulai kunjungan.</p>
+            </div>
+            <span class="register-step">Pendaftaran</span>
+          </div>
+          <fieldset class="form-section" aria-labelledby="ownerSectionTitle">
+            <h3 class="section-title" id="ownerSectionTitle">Data Pemilik</h3>
+            <div class="section-content">
+              <label>Nama pemilik *
+                <input name="owner_name" maxlength="100" required>
+              </label>
+              <label>Nomor HP pemilik *
+                <input name="owner_phone" maxlength="30" inputmode="tel" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" aria-labelledby="petSectionTitle">
+            <h3 class="section-title" id="petSectionTitle">
+              <svg class="icon-cat" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path d="M7 13 6 4l8 5a12 12 0 0 1 4 0l8-5-1 9a11 11 0 1 1-18 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                <path d="M11 16h.1M21 16h.1M13 21c2 2 4 2 6 0M16 18v2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+              </svg>
+              <span>Data Hewan</span>
+            </h3>
+            <div class="section-content">
+              <input type="hidden" name="pet_id" value="">
+              <label>Nama hewan *
+                <input name="pet_name" maxlength="100" required>
+              </label>
+              <label>Jenis hewan *
+                <input name="species" maxlength="50" placeholder="Anjing, kucing, dll." required>
+              </label>
+              <label>Ras
+                <input name="breed" maxlength="100">
+              </label>
+              <input id="ageValue" type="hidden" name="age_value" value="">
+              <input id="ageUnit" type="hidden" name="age_unit" value="">
+              <span class="age-field-title">Umur</span>
+              <div class="age-fields two-columns">
+                <label for="ageYears">Tahun
+                  <input id="ageYears" type="number" min="0" step="1" inputmode="numeric" aria-describedby="agePreview">
+                </label>
+                <label for="ageMonths">Bulan
+                  <input id="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-describedby="agePreview">
+                </label>
+              </div>
+              <div class="age-quick-fills" aria-label="Pilihan umur cepat">
+                <span class="age-quick-label">Isi cepat</span>
+                <button class="age-chip" type="button" data-age-years="0" data-age-months="6">6 bln</button>
+                <button class="age-chip" type="button" data-age-years="1" data-age-months="0">1 thn</button>
+                <button class="age-chip" type="button" data-age-years="1" data-age-months="6">1,5 thn</button>
+              </div>
+              <p id="agePreview" class="age-preview" role="status" aria-live="polite">Umur opsional; isi tahun dan/atau bulan.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section wide" aria-labelledby="triageSectionTitle">
+            <h3 class="section-title" id="triageSectionTitle">Triage</h3>
+            <div class="section-content triage-content">
+              <label>Keluhan *
+                <textarea name="complaint" rows="4" maxlength="2000" required></textarea>
+                <span class="field-hint">Ceritakan gejala utama dan kapan mulai terlihat.</span>
+              </label>
+              <div class="mode-control">
+                <div class="mode-heading">
+                  <span class="mode-label">Mode Triage</span>
+                  <span id="triageModeBadge" class="mode-badge" data-mode="ai">AI Aktif</span>
+                </div>
+                <div class="triage-mode" role="radiogroup" aria-label="Mode Triage">
+                  <label class="mode-option" for="triageModeAi">
+                    <input id="triageModeAi" type="radio" name="triage_mode" value="ai" checked>
+                    <span>Analisis dengan AI</span>
+                  </label>
+                  <label class="mode-option" for="triageModeManual">
+                    <input id="triageModeManual" type="radio" name="triage_mode" value="manual">
+                    <span>Manual (Tanpa AI)</span>
+                  </label>
+                </div>
+              </div>
+              <button id="analyzeBtn" type="button" class="secondary">Analisis dengan AI</button>
+              <div id="aiResult" class="ai-result hidden" role="status" aria-live="polite"></div>
+              <div class="two-columns triage-fields">
+                <label>Ringkasan *
+                  <textarea name="summary" rows="3" maxlength="500" required></textarea>
+                </label>
+                <label>Urgensi *
+                  <select name="urgency" required>
+                    <option value="rendah">Rendah</option>
+                    <option value="sedang">Sedang</option>
+                    <option value="darurat">Darurat</option>
+                  </select>
+                </label>
+              </div>
+              <input type="hidden" name="urgency_source" value="manual">
+            </div>
+          </fieldset>
+
+          <div class="form-actions wide">
+            <span id="registerError" class="error" role="alert" aria-live="polite"></span>
+            <span id="registerSuccess" class="success-message" role="status" aria-live="polite"></span>
+            <button class="primary" type="submit">Daftarkan ke Antrean</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="searchView" class="view hidden" role="tabpanel" aria-labelledby="searchTab" hidden>
+        <form id="searchForm" class="search-bar">
+          <input id="searchInput" placeholder="Nama hewan atau nomor HP pemilik" required minlength="2">
+          <button class="primary" type="submit">Cari</button>
+        </form>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+    </main>
+
+    <div id="chatWidget" class="chat-widget">
+      <section id="chatWindow" class="chat-window" role="dialog" aria-label="Asisten Klinik Hewan" hidden>
+        <header class="chat-header">
+          <div class="chat-header-top">
+            <div class="chat-title">
+              <strong>Asisten Klinik Hewan</strong>
+              <span id="chatModeBadge" class="mode-badge" data-mode="ai">AI Aktif</span>
+            </div>
+            <div class="chat-header-actions">
+              <button id="chatClear" class="chat-clear" type="button">Bersihkan chat</button>
+              <button id="chatClose" class="chat-close" type="button" aria-label="Tutup chat">×</button>
+            </div>
+          </div>
+          <fieldset class="chat-mode-control">
+            <legend class="sr-only">Mode Asisten</legend>
+            <label class="chat-mode-option" for="chatModeAi">
+              <input id="chatModeAi" type="radio" name="chat_mode" value="ai" checked>
+              <span>AI Aktif</span>
+            </label>
+            <label class="chat-mode-option" for="chatModeQuick">
+              <input id="chatModeQuick" type="radio" name="chat_mode" value="quick">
+              <span>Mode Cepat (Tanpa AI)</span>
+            </label>
+          </fieldset>
+        </header>
+        <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Riwayat percakapan">
+          <div class="chat-message assistant">Halo! Saya Asisten Klinik Hewan. Ada yang bisa saya bantu seputar klinik, gejala awal hewan, atau pendaftaran?</div>
+        </div>
+        <div id="chatSuggestions" class="chat-suggestions" aria-label="Pertanyaan rekomendasi">
+          <button class="secondary" type="button" data-message="Apa yang perlu saya perhatikan dari gejala hewan?">Cek gejala</button>
+          <button class="secondary" type="button" data-message="Kapan kondisi hewan dianggap darurat?">Kapan darurat?</button>
+          <button class="secondary" type="button" data-message="Bagaimana alur pendaftaran dan antrean?">Alur antrean</button>
+          <button class="secondary" type="button" data-message="Apa yang perlu disiapkan sebelum ke dokter hewan?">Persiapan ke dokter</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <label class="sr-only" for="chatInput">Pesan untuk Asisten Klinik</label>
+          <textarea id="chatInput" name="message" rows="2" maxlength="2000" placeholder="Tulis pesan..." required></textarea>
+          <button id="chatSend" class="primary" type="submit">Kirim</button>
+        </form>
+        <div id="chatLoading" class="chat-loading" role="status" hidden>
+          <span>Asisten sedang mengetik</span>
+          <span class="chat-loading-dots" aria-hidden="true">•••</span>
+        </div>
+      </section>
+      <button id="chatWidgetToggle" class="chat-widget-toggle" type="button" aria-label="Buka Asisten Klinik Hewan" aria-expanded="false" aria-controls="chatWindow">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M5 6.5h22v16H15l-7 5v-5H5z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <ellipse cx="13" cy="15.5" rx="2.2" ry="2.7" fill="currentColor"/>
+          <ellipse cx="18.8" cy="15.5" rx="2.2" ry="2.7" fill="currentColor"/>
+          <path d="M12.5 19c1.8-2 4.8-2 6.6 0-1.6 2-5 2-6.6 0Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="cancelDialog">
+    <form id="cancelForm" method="dialog">
+      <h3>Batalkan kunjungan</h3>
+      <label>Alasan pembatalan
+        <input name="reason" maxlength="255">
+      </label>
+      <input type="hidden" name="visit_id">
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Kembali</button>
+        <button id="confirmCancel" value="confirm" class="danger" type="button">Batalkan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/app.js?v=20261220-age1"></script>
+</body>
+</html>
